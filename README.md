@@ -49,6 +49,7 @@ official native install path, it doesn't belong in this repo.
 | [Caddy](docs/apps/caddy.md) | `caddy` | Reverse proxy with automatic HTTPS; no questions, sites in the Caddyfile. Pairs with Authelia |
 | [HolyArrs](docs/apps/holyarrs.md) | `holyarrs` | One app for shows, movies and music (requests, downloads, subtitles); no questions. First visitor becomes the owner, so make the account right away |
 | [FileFlows](docs/apps/fileflows.md) | `fileflows` | Flow-based file and media processing on Debian 13. No questions and no login (a paid feature), so keep it on a trusted network |
+| [Hermes Agent](docs/apps/hermes-agent.md) | `hermes-agent` | Nous Research's self-improving AI agent: terminal, browser Webapp (:9120) and chat-app gateway; no questions. Pick a model afterwards, no API key is asked for here |
 
 ## Usage
 
