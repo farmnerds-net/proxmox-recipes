@@ -50,6 +50,7 @@ official native install path, it doesn't belong in this repo.
 | [HolyArrs](docs/apps/holyarrs.md) | `holyarrs` | One app for shows, movies and music (requests, downloads, subtitles); no questions. First visitor becomes the owner, so make the account right away |
 | [Overlook](docs/apps/overlook.md) | `overlook` | Read-only status page for your whole homelab (Proxmox, DNS, apps, backups). No questions; its setup page asks for a code from the log. No login, so keep it on a trusted network |
 | [FileFlows](docs/apps/fileflows.md) | `fileflows` | Flow-based file and media processing on Debian 13. No questions and no login (a paid feature), so keep it on a trusted network |
+| [Hermes Agent](docs/apps/hermes-agent.md) | `hermes-agent` | Nous Research's self-improving AI agent: terminal, browser Webapp (:9120) and chat-app gateway; no questions. Pick a model afterwards, no API key is asked for here |
 
 ## Usage
 
