@@ -395,6 +395,7 @@ Written by proxmox-recipes; not part of Trafilatura. Updates rewrite it.
 import io
 import ipaddress
 import os
+import re
 import secrets
 import socket
 from typing import Literal, Optional
@@ -411,6 +412,11 @@ API_KEY = os.environ.get("DOCLING_SERVE_API_KEY", "")
 PORT = int(os.environ.get("TRAFILATURA_API_PORT") or 5002)
 ALLOW_PRIVATE = os.environ.get("TRAFILATURA_ALLOW_PRIVATE", "").lower() in ("1", "true", "yes")
 MAX_BYTES = 20_000_000
+# Only encodings web pages use: Python has others that are very slow to decode.
+WEB_ENCODING = re.compile(
+    r"utf-?8|utf-?16(-?[lb]e)?|us-ascii|iso-?8859-\d{1,2}|latin-?1|windows-\d{3,4}|cp\d{3,4}"
+    r"|shift[_-]jis|euc-(jp|kr)|iso-2022-jp|gb2312|gbk|gb18030|big5(-hkscs)?|koi8-[ru]"
+)
 
 app = FastAPI(
     title="Trafilatura API",
@@ -437,9 +443,11 @@ def decode(data: bytes, content_type: Optional[str]) -> str:
     if "charset=" in (content_type or "").lower():
         guesses.insert(0, content_type.lower().split("charset=")[1].split(";")[0].strip(" \"'"))
     for name in guesses:
+        if not WEB_ENCODING.fullmatch(name.replace("_", "-")):
+            continue
         try:
             return data.decode(name)
-        except (LookupError, UnicodeDecodeError):
+        except (LookupError, UnicodeError):
             pass
     return data.decode("utf-8", "replace")
 
