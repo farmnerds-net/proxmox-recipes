@@ -54,6 +54,7 @@ official native install path, it doesn't belong in this repo.
 | [SearXNG](docs/apps/searxng.md) | `searxng` | Private metasearch engine on port 8888. No questions and no login, so keep it on a trusted network |
 | [speaches](docs/apps/speaches.md) | `speaches` | Speech to text (faster-whisper) and text to speech (Kokoro) with an OpenAI-compatible API, on the CPU. No questions and no login, so keep it on a trusted network |
 | [FileFlows](docs/apps/fileflows.md) | `fileflows` | Flow-based file and media processing on Debian 13. No questions and no login (a paid feature), so keep it on a trusted network |
+| [Forgejo](docs/apps/forgejo.md) | `forgejo` | Git server with issues and pull requests on port 3000. No questions; makes its own admin account, sign-up is off |
 
 ## Usage
 
