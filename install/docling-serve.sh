@@ -401,6 +401,7 @@ from typing import Literal, Optional
 
 import pycurl
 import trafilatura
+from trafilatura.utils import detect_encoding
 import uvicorn
 from fastapi import Depends, FastAPI, HTTPException, Security
 from fastapi.security import APIKeyHeader
@@ -425,23 +426,37 @@ def check_key(key: Optional[str] = Security(key_header)) -> None:
 
 
 def is_public(address: str) -> bool:
-    ip = ipaddress.ip_address(address.split("%")[0])
-    ip = getattr(ip, "ipv4_mapped", None) or ip
+    ip = ipaddress.ip_address(address)
     return ip.is_global and not ip.is_multicast
 
 
-def fetch(url: str) -> bytes:
+def decode(data: bytes, content_type: Optional[str]) -> str:
+    """Bytes to text. Trafilatura would unpack compressed bytes without a
+    size limit, so it only ever gets text."""
+    guesses = detect_encoding(data)
+    if "charset=" in (content_type or "").lower():
+        guesses.insert(0, content_type.lower().split("charset=")[1].split(";")[0].strip(" \"'"))
+    for name in guesses:
+        try:
+            return data.decode(name)
+        except (LookupError, UnicodeDecodeError):
+            pass
+    return data.decode("utf-8", "replace")
+
+
+def fetch(url: str) -> str:
     """Download a page, refusing private addresses unless they are allowed.
 
     The check is on the address each connection really goes to, so redirects
-    and DNS answers that change cannot get around it.
+    and DNS answers that change cannot get around it. IPv4 only: machines on
+    the local network can have public IPv6 addresses.
     """
     body = io.BytesIO()
     refused = []
 
     def open_socket(purpose, address):
         family, kind, protocol, target = address
-        if not ALLOW_PRIVATE and not is_public(target[0]):
+        if not ALLOW_PRIVATE and (family != socket.AF_INET or not is_public(target[0])):
             refused.append(target[0])
             return pycurl.SOCKET_BAD
         return socket.socket(family, kind, protocol)
@@ -467,14 +482,17 @@ def fetch(url: str) -> bytes:
         curl.setopt(pycurl.USERAGENT, f"trafilatura/{trafilatura.__version__}")
         curl.setopt(pycurl.OPENSOCKETFUNCTION, open_socket)
         curl.setopt(pycurl.WRITEFUNCTION, write)
+        if not ALLOW_PRIVATE:
+            curl.setopt(pycurl.IPRESOLVE, pycurl.IPRESOLVE_V4)
         curl.perform()
+        content_type = curl.getinfo(pycurl.CONTENT_TYPE)
     except pycurl.error as error:
         if refused:
             raise HTTPException(403, "That address is on a private network (see TRAFILATURA_ALLOW_PRIVATE).")
         raise HTTPException(502, f"Could not download the page: {error.args[1]}")
     finally:
         curl.close()
-    return body.getvalue()
+    return decode(body.getvalue(), content_type)
 
 
 class ExtractRequest(BaseModel):
@@ -541,6 +559,7 @@ Wants=network-online.target
 DynamicUser=true
 EnvironmentFile=${DS_ENV}
 Environment=PYTHONDONTWRITEBYTECODE=1
+MemoryMax=2G
 ExecStart=${TF_CURRENT}/venv/bin/python ${TF_API}
 Restart=on-failure
 RestartSec=5
