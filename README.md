@@ -56,6 +56,7 @@ official native install path, it doesn't belong in this repo.
 | [FileFlows](docs/apps/fileflows.md) | `fileflows` | Flow-based file and media processing on Debian 13. No questions and no login (a paid feature), so keep it on a trusted network |
 | [Forgejo](docs/apps/forgejo.md) | `forgejo` | Git server with issues and pull requests on port 3000. No questions; makes its own admin account, sign-up is off |
 | [Node-RED](docs/apps/nodered.md) | `nodered` | Automation by drawing flows, on port 1880. No questions; makes its own editor login |
+| [LiteLLM](docs/apps/litellm.md) | `litellm` | One address, set of keys and usage log for all your AI models. No questions; add your models afterwards |
 
 ## Usage
 
