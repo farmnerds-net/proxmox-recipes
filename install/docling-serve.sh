@@ -23,7 +23,8 @@
 # installs Trafilatura, which pulls the main text out of web pages:
 #
 #   Install:  https://trafilatura.readthedocs.io/en/latest/installation.html
-#             ('pip install trafilatura', in a virtualenv of its own)
+#             ('pip install trafilatura[all]', in a virtualenv of its own: 'all' has
+#             the language detector and faster, more tolerant downloads)
 #   API:      Trafilatura is a command-line tool and a Python library with no
 #             server, so tf_write_api below adds a small one. It is this
 #             recipe's own code, not part of Trafilatura, and calls only the
@@ -371,7 +372,7 @@ tf_build_release() {   # <version>
   step "Installing Trafilatura ${v}"
   python3 -m venv "${dir}/venv" &&
     "${dir}/venv/bin/pip" install --quiet --upgrade pip &&
-    "${dir}/venv/bin/pip" install --quiet "trafilatura==${v}" fastapi uvicorn &&
+    "${dir}/venv/bin/pip" install --quiet "trafilatura[all]==${v}" fastapi uvicorn &&
     chmod -R a+rX "$dir"
 }
 
