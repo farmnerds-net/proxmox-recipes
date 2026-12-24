@@ -322,6 +322,9 @@ tf_install() {
 # The Trafilatura API. It takes the same API key as Docling Serve.
 # After a change: systemctl restart trafilatura-api
 TRAFILATURA_API_PORT=${TF_PORT}
+
+# Set to true to let it fetch pages from private addresses (your own network).
+TRAFILATURA_ALLOW_PRIVATE=false
 CONF
   fi
   tf_write_api
@@ -389,10 +392,14 @@ tf_write_api() {
 
 Written by proxmox-recipes; not part of Trafilatura. Updates rewrite it.
 """
+import io
+import ipaddress
 import os
 import secrets
+import socket
 from typing import Literal, Optional
 
+import pycurl
 import trafilatura
 import uvicorn
 from fastapi import Depends, FastAPI, HTTPException, Security
@@ -401,6 +408,8 @@ from pydantic import BaseModel, Field, model_validator
 
 API_KEY = os.environ.get("DOCLING_SERVE_API_KEY", "")
 PORT = int(os.environ.get("TRAFILATURA_API_PORT") or 5002)
+ALLOW_PRIVATE = os.environ.get("TRAFILATURA_ALLOW_PRIVATE", "").lower() in ("1", "true", "yes")
+MAX_BYTES = 20_000_000
 
 app = FastAPI(
     title="Trafilatura API",
@@ -413,6 +422,59 @@ key_header = APIKeyHeader(name="X-Api-Key", auto_error=False)
 def check_key(key: Optional[str] = Security(key_header)) -> None:
     if API_KEY and not secrets.compare_digest((key or "").encode(), API_KEY.encode()):
         raise HTTPException(401, "Missing or wrong X-Api-Key header.")
+
+
+def is_public(address: str) -> bool:
+    ip = ipaddress.ip_address(address.split("%")[0])
+    ip = getattr(ip, "ipv4_mapped", None) or ip
+    return ip.is_global and not ip.is_multicast
+
+
+def fetch(url: str) -> bytes:
+    """Download a page, refusing private addresses unless they are allowed.
+
+    The check is on the address each connection really goes to, so redirects
+    and DNS answers that change cannot get around it.
+    """
+    body = io.BytesIO()
+    refused = []
+
+    def open_socket(purpose, address):
+        family, kind, protocol, target = address
+        if not ALLOW_PRIVATE and not is_public(target[0]):
+            refused.append(target[0])
+            return pycurl.SOCKET_BAD
+        return socket.socket(family, kind, protocol)
+
+    def write(data):
+        if body.tell() + len(data) > MAX_BYTES:
+            return 0  # tells curl to stop
+        return body.write(data)
+
+    curl = pycurl.Curl()
+    try:
+        curl.setopt(pycurl.URL, url.encode())
+        curl.setopt(pycurl.PROTOCOLS, pycurl.PROTO_HTTP | pycurl.PROTO_HTTPS)
+        curl.setopt(pycurl.REDIR_PROTOCOLS, pycurl.PROTO_HTTP | pycurl.PROTO_HTTPS)
+        curl.setopt(pycurl.PROXY, "")
+        curl.setopt(pycurl.FOLLOWLOCATION, True)
+        curl.setopt(pycurl.MAXREDIRS, 5)
+        curl.setopt(pycurl.CONNECTTIMEOUT, 10)
+        curl.setopt(pycurl.TIMEOUT, 60)
+        curl.setopt(pycurl.NOSIGNAL, True)
+        curl.setopt(pycurl.FAILONERROR, True)
+        curl.setopt(pycurl.ACCEPT_ENCODING, "")
+        curl.setopt(pycurl.USERAGENT, f"trafilatura/{trafilatura.__version__}")
+        curl.setopt(pycurl.OPENSOCKETFUNCTION, open_socket)
+        curl.setopt(pycurl.WRITEFUNCTION, write)
+        curl.perform()
+    except pycurl.error as error:
+        if refused:
+            raise HTTPException(403, "That address is on a private network (see TRAFILATURA_ALLOW_PRIVATE).")
+        raise HTTPException(502, f"Could not download the page: {error.args[1]}")
+    finally:
+        curl.close()
+    return body.getvalue()
 
 
 class ExtractRequest(BaseModel):
@@ -445,9 +507,7 @@ def health():
 # Plain 'def': FastAPI runs it in a thread, so a slow page blocks nobody else.
 @app.post("/extract", dependencies=[Depends(check_key)])
 def extract(req: ExtractRequest):
-    page = req.html or trafilatura.fetch_url(req.url)
-    if not page:
-        raise HTTPException(502, "Could not download the page.")
+    page = req.html or fetch(req.url)
     options = req.model_dump(exclude={"url", "html"})
     content = trafilatura.extract(page, url=req.url, **options)
     if not content:

@@ -68,9 +68,9 @@ Conversions need the key in the `X-Api-Key` header. Inside the container
 grep API_KEY /etc/docling-serve/docling-serve.env
 ```
 
-The API has no HTTPS, and it downloads any URL that someone with the key
-sends it, including addresses on your own network. Keep it on a trusted
-network and treat the key like a password.
+The API has no HTTPS: keep it on a trusted network and treat the key like a
+password. Both services refuse to download from private addresses, such as
+other machines on your network.
 
 ### Convert a document
 
@@ -111,6 +111,11 @@ Inside the container, the command line works too:
 ```bash
 trafilatura -u https://example.org/article
 ```
+
+To let the Trafilatura API read pages on your own network, set
+`TRAFILATURA_ALLOW_PRIVATE=true` in the settings file and restart it. Anyone
+with the key can then use it to reach your other machines. The command line
+has no such limit.
 
 Trafilatura does not run JavaScript, so pages that build their text in the
 browser come back empty.
