@@ -52,6 +52,7 @@ official native install path, it doesn't belong in this repo.
 | [Docling Serve](docs/apps/docling-serve.md) | `docling-serve` | Document conversion API (PDF, Office, scans to Markdown or JSON) with a web UI, on the CPU. No questions; makes its own API key |
 | [Docling Serve + Trafilatura](docs/apps/docling-serve.md) | `docling-trafilatura` | The same, plus Trafilatura for the main text of web pages, with a small API written for this recipe |
 | [SearXNG](docs/apps/searxng.md) | `searxng` | Private metasearch engine on port 8888. No questions and no login, so keep it on a trusted network |
+| [speaches](docs/apps/speaches.md) | `speaches` | Speech to text (faster-whisper) and text to speech (Kokoro) with an OpenAI-compatible API, on the CPU. No questions and no login, so keep it on a trusted network |
 | [FileFlows](docs/apps/fileflows.md) | `fileflows` | Flow-based file and media processing on Debian 13. No questions and no login (a paid feature), so keep it on a trusted network |
 
 ## Usage
