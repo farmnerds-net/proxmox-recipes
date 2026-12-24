@@ -49,6 +49,8 @@ official native install path, it doesn't belong in this repo.
 | [Caddy](docs/apps/caddy.md) | `caddy` | Reverse proxy with automatic HTTPS; no questions, sites in the Caddyfile. Pairs with Authelia |
 | [HolyArrs](docs/apps/holyarrs.md) | `holyarrs` | One app for shows, movies and music (requests, downloads, subtitles); no questions. First visitor becomes the owner, so make the account right away |
 | [Overlook](docs/apps/overlook.md) | `overlook` | Read-only status page for your whole homelab (Proxmox, DNS, apps, backups). No questions; its setup page asks for a code from the log. No login, so keep it on a trusted network |
+| [Docling Serve](docs/apps/docling-serve.md) | `docling-serve` | Document conversion API (PDF, Office, scans to Markdown or JSON) with a web UI, on the CPU. No questions; makes its own API key |
+| [Docling Serve + Trafilatura](docs/apps/docling-serve.md) | `docling-trafilatura` | The same, plus Trafilatura for the main text of web pages, with a small API written for this recipe |
 | [FileFlows](docs/apps/fileflows.md) | `fileflows` | Flow-based file and media processing on Debian 13. No questions and no login (a paid feature), so keep it on a trusted network |
 
 ## Usage
