@@ -48,8 +48,19 @@ official native install path, it doesn't belong in this repo.
 | [Authelia](docs/apps/authelia.md) | `authelia` | Single sign-on / 2FA portal for apps behind your HTTPS reverse proxy; asks for the portal URL |
 | [Caddy](docs/apps/caddy.md) | `caddy` | Reverse proxy with automatic HTTPS; no questions, sites in the Caddyfile. Pairs with Authelia |
 | [HolyArrs](docs/apps/holyarrs.md) | `holyarrs` | One app for shows, movies and music (requests, downloads, subtitles); no questions. First visitor becomes the owner, so make the account right away |
+| [Overlook](docs/apps/overlook.md) | `overlook` | Read-only status page for your whole homelab (Proxmox, DNS, apps, backups). No questions; its setup page asks for a code from the log. No login, so keep it on a trusted network |
+| [Docling Serve](docs/apps/docling-serve.md) | `docling-serve` | Document conversion API (PDF, Office, scans to Markdown or JSON) with a web UI, on the CPU. No questions; makes its own API key |
+| [Docling Serve + Trafilatura](docs/apps/docling-serve.md) | `docling-trafilatura` | The same, plus Trafilatura for the main text of web pages, with a small API written for this recipe |
+| [SearXNG](docs/apps/searxng.md) | `searxng` | Private metasearch engine on port 8888. No questions and no login, so keep it on a trusted network |
+| [speaches](docs/apps/speaches.md) | `speaches` | Speech to text (faster-whisper) and text to speech (Kokoro) with an OpenAI-compatible API, on the CPU. No questions and no login, so keep it on a trusted network |
 | [FileFlows](docs/apps/fileflows.md) | `fileflows` | Flow-based file and media processing on Debian 13. No questions and no login (a paid feature), so keep it on a trusted network |
 | [Hermes Agent](docs/apps/hermes-agent.md) | `hermes-agent` | Nous Research's self-improving AI agent: terminal, browser Webapp (:9120) and chat-app gateway; no questions. Pick a model afterwards, no API key is asked for here |
+| [Forgejo](docs/apps/forgejo.md) | `forgejo` | Git server with issues and pull requests on port 3000. No questions; makes its own admin account, sign-up is off |
+| [Node-RED](docs/apps/nodered.md) | `nodered` | Automation by drawing flows, on port 1880. No questions; makes its own editor login |
+| [LiteLLM](docs/apps/litellm.md) | `litellm` | One address, set of keys and usage log for all your AI models. No questions; add your models afterwards |
+| [Text Embeddings Inference](docs/apps/tei.md) | `tei` | Embedding and reranking APIs on the CPU, compiled from source (slow install). No questions; makes its own API key |
+| [PostgreSQL + pgvector](docs/apps/pgvector.md) | `pgvector` | Database with vector search. No questions; makes its own database, user and password |
+| [Valkey](docs/apps/valkey.md) | `valkey` | In-memory cache and queue, works with Redis clients. No questions; makes its own password |
 
 ## Usage
 
