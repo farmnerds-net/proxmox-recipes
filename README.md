@@ -59,6 +59,7 @@ official native install path, it doesn't belong in this repo.
 | [LiteLLM](docs/apps/litellm.md) | `litellm` | One address, set of keys and usage log for all your AI models. No questions; add your models afterwards |
 | [Text Embeddings Inference](docs/apps/tei.md) | `tei` | Embedding and reranking APIs on the CPU, compiled from source (slow install). No questions; makes its own API key |
 | [PostgreSQL + pgvector](docs/apps/pgvector.md) | `pgvector` | Database with vector search. No questions; makes its own database, user and password |
+| [Valkey](docs/apps/valkey.md) | `valkey` | In-memory cache and queue, works with Redis clients. No questions; makes its own password |
 
 ## Usage
 
