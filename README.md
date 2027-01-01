@@ -51,6 +51,7 @@ official native install path, it doesn't belong in this repo.
 | [Overlook](docs/apps/overlook.md) | `overlook` | Read-only status page for your whole homelab (Proxmox, DNS, apps, backups). No questions; its setup page asks for a code from the log. No login, so keep it on a trusted network |
 | [Docling Serve](docs/apps/docling-serve.md) | `docling-serve` | Document conversion API (PDF, Office, scans to Markdown or JSON) with a web UI, on the CPU. No questions; makes its own API key |
 | [Docling Serve + Trafilatura](docs/apps/docling-serve.md) | `docling-trafilatura` | The same, plus Trafilatura for the main text of web pages, with a small API written for this recipe |
+| [Stirling PDF](docs/apps/stirling-pdf.md) | `stirling-pdf` | Edit, convert, sign and OCR PDF files in the browser, on port 8080. No questions; makes its own admin login. Free for up to 5 users |
 | [SearXNG](docs/apps/searxng.md) | `searxng` | Private metasearch engine on port 8888. No questions and no login, so keep it on a trusted network |
 | [speaches](docs/apps/speaches.md) | `speaches` | Speech to text (faster-whisper) and text to speech (Kokoro) with an OpenAI-compatible API, on the CPU. No questions and no login, so keep it on a trusted network |
 | [FileFlows](docs/apps/fileflows.md) | `fileflows` | Flow-based file and media processing on Debian 13. No questions and no login (a paid feature), so keep it on a trusted network |
